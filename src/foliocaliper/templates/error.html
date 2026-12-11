@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block page %}
+<section class="panel inset signin"><h1>{{ title }}</h1><p>{{ detail }}</p>
+<a href="{{ url_for('queue') if g.user else url_for('sign_in') }}">Return to document desk</a></section>
+{% endblock %}

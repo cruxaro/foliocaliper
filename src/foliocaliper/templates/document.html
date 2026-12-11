@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% block page %}
+<a class="back" href="{{ url_for('queue') }}">← Document desk</a>
+<div class="head"><div><h1>{{ doc.filename }}</h1><p>Uploaded by {{ doc.uploader }} · {{ doc.created|time_label }}</p></div>
+<div class="inline"><span class="status {{ doc.status }}">{{ doc.status }}</span><a href="{{ url_for('document',key=doc.id) }}">Refresh</a></div></div>
+{% if request.args.get('duplicate')=='yes' %}<p class="notice">These bytes already exist. The duplicate upload was recorded on this document.</p>{% endif %}
+{% if doc.error %}<div class="notice"><strong>Extraction failed</strong><p>{{ doc.error }}. The original file is retained.</p></div>{% endif %}
+{% if can_retry %}<form method="post" class="inline retry"><input type="hidden" name="csrf" value="{{ g.user.csrf }}"><button name="action" value="retry">Retry extraction</button></form>{% endif %}
+{% if not record and not doc.error %}<p class="notice">Waiting for the extraction worker.</p>{% endif %}
+{% if record %}
+<div class="review">
+<section class="panel"><div class="bar"><div><h2>Page evidence</h2><small>Page {{ page }} of {{ pages|length }}</small></div>
+<nav class="inline" aria-label="Document pages">{% for idx in range(1,pages|length+1) %}<a href="{{ url_for('document',key=doc.id,revision=version,page=idx) }}"{% if page==idx %} aria-current="page"{% endif %}>{{ idx }}</a>{% endfor %}</nav></div>
+{% if active %}<p class="caption"><strong>Selected line</strong> {{ active.text }} · {{ '%.2f'|format(active.confidence) }} OCR confidence</p>{% endif %}
+<div class="preview"><div class="sheet"><img src="{{ url_for('preview',key=doc.id,num=page) }}" alt="Source document page {{ page }}">
+{% if active %}<span class="region" aria-hidden="true"></span>{% endif %}</div></div>
+<details class="inset"><summary>Transcribed lines on this page</summary><ol class="transcript">
+{% for line in regions if line.page==page %}<li><a href="{{ url_for('document',key=doc.id,revision=version,region=line.id) }}">{{ line.text }}</a></li>{% endfor %}</ol></details></section>
+<div class="stack">
+<section class="panel"><div class="bar"><div><h2>Extracted fields</h2><small>Revision {{ version }} · {{ record.author }}</small></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Extracted field evidence"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead><tbody>
+{% for name in fields %}{% set field=record.fields[name] %}<tr><th scope="row">{{ labels[name] }}</th>
+<td>{{ (field.value|value_label(name)) if field.value is not none else 'Missing' }}{% if field.origin=='review' %}<small>Corrected</small>{% endif %}</td>
+<td>{% for mark in field.regions %}<a href="{{ url_for('document',key=doc.id,revision=version,region=mark) }}">{{ mark }}</a>{% else %}—{% endfor %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel inset"><h2>Review checks</h2>{% if supplier %}<p>Catalog supplier <strong>{{ supplier }}</strong></p>{% endif %}
+{% if checks %}<ul class="checks">{% for severity,detail in checks %}<li><strong>{{ 'Blocking' if severity=='block' else 'Review' }}</strong> {{ detail }}</li>{% endfor %}</ul>
+{% else %}<p>No matching or arithmetic exceptions.</p>{% endif %}</section>
+{% if can_edit %}<section class="panel inset"><h2>Correct field</h2><form class="form" method="post">
+<input type="hidden" name="csrf" value="{{ g.user.csrf }}"><input type="hidden" name="revision" value="{{ version }}">
+<label for="field">Field</label><select id="field" name="field">{% for name in fields %}<option value="{{ name }}">{{ labels[name] }}</option>{% endfor %}</select>
+<label for="value">Correct value</label><input name="value" id="value" maxlength="140">
+<label for="region">Evidence line</label><select name="region" id="region"><option value="">No visible source line</option>
+{% for line in regions %}<option value="{{ line.id }}">{{ line.id }} · {{ line.text[:100] }}</option>{% endfor %}</select>
+<label for="edit_note">Correction note</label><input name="note" id="edit_note" maxlength="400" required>
+<button name="action" value="correct">Save correction</button></form></section>{% endif %}
+{% if can_review %}<section class="panel inset"><h2>Record decision</h2><form class="form" method="post">
+<input type="hidden" name="csrf" value="{{ g.user.csrf }}"><input type="hidden" name="revision" value="{{ version }}">
+<label for="decision_note">Review note</label><textarea name="note" id="decision_note" maxlength="400" rows="2" required></textarea>
+<div class="inline"><button name="action" value="approve">Approve document</button><button class="quiet" name="action" value="reject">Reject</button></div></form></section>{% endif %}
+</div></div>
+<section class="panel inset history"><h2>Revision history</h2><ul>{% for rev in versions %}<li><a href="{{ url_for('document',key=doc.id,revision=rev.revision) }}">Revision {{ rev.revision }}</a> · {{ rev.author }} · {{ rev.created|time_label }}</li>{% endfor %}</ul>
+<p>{{ record.note }}</p></section>
+{% endif %}
+<section class="panel inset history"><h2>Audit trail</h2><ol class="transcript">{% for item in events %}<li><strong>{{ item.kind|capitalize }}</strong> · {{ item.actor }} · {{ item.at|time_label }}<details><summary>Event data</summary><pre>{{ item.details }}</pre></details></li>{% endfor %}</ol></section>
+{% endblock %}

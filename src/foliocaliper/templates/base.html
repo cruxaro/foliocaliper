@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · FolioCaliper</title><link rel="stylesheet" href="{{ url_for('static',filename='desk.css') }}">
+{% if active %}<link rel="stylesheet" href="{{ url_for('highlight',key=doc.id,region=active.id) }}">{% endif %}</head>
+<body><a href="#main" class="skip">Skip to content</a><header><div class="mast">
+<a class="brand" href="{{ url_for('queue') }}">FolioCaliper</a>{% if g.user %}
+<nav aria-label="Primary"><a href="{{ url_for('queue') }}">Document desk</a><a href="{{ url_for('approved') }}">Approved JSON</a></nav>
+<form class="session" method="post" action="{{ url_for('sign_out') }}"><span>{{ g.user.name }} · {{ g.user.role }}</span>
+<input type="hidden" name="csrf" value="{{ g.user.csrf }}"><button class="quiet">Sign out</button></form>{% endif %}
+</div></header><main id="main" tabindex="-1">{% block page %}{% endblock %}</main></body></html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block page %}
+<section class="panel inset signin"><h1>Sign in</h1>{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form class="form" method="post"><input type="hidden" name="csrf" value="{{ token }}">
+<label for="name">Username</label><input name="name" id="name" maxlength="60" autocomplete="username" required>
+<label for="password">Password</label><input name="password" id="password" type="password" maxlength="256" autocomplete="current-password" required>
+<button>Sign in</button></form></section>
+{% endblock %}

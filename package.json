@@ -1,0 +1,8 @@
+{
+  "name": "foliocaliper-local-runtime",
+  "private": true,
+  "type": "module",
+  "dependencies": {"@tesseract.js-data/eng":"1.0.0","tesseract.js":"7.0.0"},
+  "scripts":{"browser":"node scripts/browser.mjs"},
+  "devDependencies":{"axe-core":"4.14.1","playwright":"1.66.0"}
+}

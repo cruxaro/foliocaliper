@@ -1,0 +1,27 @@
+[build-system]
+requires=["hatchling==1.28.0"]
+build-backend="hatchling.build"
+[project]
+name="foliocaliper"
+version="0.1.0rc1"
+description="Evidence-first local document review and exception handling"
+requires-python=">=3.12"
+dependencies=[
+    "flask>=3.1.3,<4",
+    "pillow>=12,<13",
+    "pypdfium2>=5.15,<6",
+    "waitress>=3.0.2,<4",
+]
+license="MIT"
+license-files=["LICENSE"]
+[project.scripts]
+foliocaliper="foliocaliper.cli:main"
+[dependency-groups]
+dev=["pytest>=9,<10","ruff>=0.15,<1","pip-audit>=2.9,<3","pillow>=12,<13","reportlab>=4.4,<5"]
+[tool.ruff]
+line-length=100
+[tool.ruff.lint]
+select=["E4","E7","E9","F","I","B","UP"]
+[tool.pytest.ini_options]
+testpaths=["tests"]
+pythonpath=["."]

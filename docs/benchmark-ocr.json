@@ -1,0 +1,128 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "pdfium_binding": "5.15.2",
+  "engine": "Tesseract.js 7.0.0",
+  "score": 59,
+  "fields": 68,
+  "corrupt_rejected": true,
+  "fixtures": [
+    {
+      "name": "invoice.pdf",
+      "scored_fields": 9,
+      "matched": 9,
+      "differences": {},
+      "orientation": 0,
+      "ambiguous": [],
+      "minimum_region_confidence": 0.914,
+      "latency_ms": 993.72
+    },
+    {
+      "name": "invoice-scan.pdf",
+      "scored_fields": 9,
+      "matched": 9,
+      "differences": {},
+      "orientation": 0,
+      "ambiguous": [],
+      "minimum_region_confidence": 0.877,
+      "latency_ms": 588.09
+    },
+    {
+      "name": "poor-quality.png",
+      "scored_fields": 9,
+      "matched": 0,
+      "differences": {
+        "kind": {
+          "truth": "invoice",
+          "observed": null
+        },
+        "reference": {
+          "truth": "INV-431",
+          "observed": null
+        },
+        "supplier": {
+          "truth": "Firth Supply",
+          "observed": null
+        },
+        "order": {
+          "truth": "PO-271",
+          "observed": null
+        },
+        "date": {
+          "truth": "2026-06-08",
+          "observed": null
+        },
+        "currency": {
+          "truth": "USD",
+          "observed": null
+        },
+        "subtotal": {
+          "truth": 12000,
+          "observed": null
+        },
+        "tax": {
+          "truth": 960,
+          "observed": null
+        },
+        "total": {
+          "truth": 12960,
+          "observed": null
+        }
+      },
+      "orientation": 0,
+      "ambiguous": [],
+      "minimum_region_confidence": null,
+      "latency_ms": 523.75
+    },
+    {
+      "name": "bad-total.pdf",
+      "scored_fields": 9,
+      "matched": 9,
+      "differences": {},
+      "orientation": 0,
+      "ambiguous": [],
+      "minimum_region_confidence": 0.914,
+      "latency_ms": 548.03
+    },
+    {
+      "name": "missing-date.pdf",
+      "scored_fields": 9,
+      "matched": 9,
+      "differences": {},
+      "orientation": 0,
+      "ambiguous": [],
+      "minimum_region_confidence": 0.914,
+      "latency_ms": 527.51
+    },
+    {
+      "name": "wrong-order.pdf",
+      "scored_fields": 9,
+      "matched": 9,
+      "differences": {},
+      "orientation": 0,
+      "ambiguous": [],
+      "minimum_region_confidence": 0.903,
+      "latency_ms": 546.86
+    },
+    {
+      "name": "purchase-order.pdf",
+      "scored_fields": 8,
+      "matched": 8,
+      "differences": {},
+      "orientation": 0,
+      "ambiguous": [],
+      "minimum_region_confidence": 0.905,
+      "latency_ms": 555.95
+    },
+    {
+      "name": "rotated-receipt.png",
+      "scored_fields": 6,
+      "matched": 6,
+      "differences": {},
+      "orientation": 270,
+      "ambiguous": [],
+      "minimum_region_confidence": 0.905,
+      "latency_ms": 710.43
+    }
+  ]
+}
