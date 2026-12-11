@@ -11,7 +11,7 @@ uv pip install --no-deps foliocaliper-0.1.0rc1-py3-none-any.whl
 source .venv/bin/activate
 foliocaliper init --sample-catalog
 tar -xzf foliocaliper-ocr-runtime.tar.gz -C foliocaliper-state
-npm ci --prefix foliocaliper-state/ocr --omit=dev --ignore-scripts
+(cd foliocaliper-state/ocr && npm ci --omit=dev --ignore-scripts)
 foliocaliper check-engine foliocaliper-state/ocr
 foliocaliper user-add intake operator
 foliocaliper user-add approver reviewer
