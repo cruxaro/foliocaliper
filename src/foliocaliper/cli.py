@@ -69,8 +69,10 @@ def main(argv=None):
             with db.connect(write=True) as conn:
                 update_catalog(conn, json.loads(data))
         elif args.command == "worker":
+            runtime = args.engine.resolve() if args.engine else engine
+            engine_script(runtime)
             while True:
-                worked = worker_step(db, args.engine.resolve() if args.engine else engine)
+                worked = worker_step(db, runtime)
                 if args.once:
                     break
                 if not worked:

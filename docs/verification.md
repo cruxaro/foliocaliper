@@ -13,4 +13,4 @@ The native tests render actual PDFs and images, run the offline OCR engine, and 
 
 The fixed synthetic fixtures returned 59 of 68 expected field values. Seven ordinary or logically malformed documents matched their OCR ground truth, including a rotated scan. The severely degraded image yielded nine missing values and is represented as a blocked review. The damaged PDF was rejected by processing and retained for retry. [Measured native sample](benchmark-ocr.json)
 
-The PDF renderer and Pillow come from locked PyPI wheels. The separate OCR runtime uses locked npm dependencies and contains their notices and original package files. Verify native installation and the OCR workflow on hosted macOS and Linux before making a compatibility claim. Windows is unverified.
+The PDF renderer and Pillow come from locked PyPI wheels. The separate OCR adapter archive ships the engine entry point and npm lock. Install dependencies with npm from its registry before running the offline worker. Verify native installation and the OCR workflow on hosted macOS and Linux before making a compatibility claim. Windows is unverified.

@@ -4,4 +4,4 @@
 
 - Added PDF, PNG and JPEG intake with local OCR, source-line coordinates and deduplication.
 - Added document classification, exact monetary validation, supplier and order checks, versioned corrections and separate approval.
-- Added retryable failures, auditable JSON export, and a portable offline OCR support archive.
+- Added retryable failures, auditable JSON export, and a portable OCR adapter archive with locked runtime dependencies.
