@@ -15,7 +15,7 @@
       "orientation": 0,
       "ambiguous": [],
       "minimum_region_confidence": 0.914,
-      "latency_ms": 993.72
+      "latency_ms": 529.24
     },
     {
       "name": "invoice-scan.pdf",
@@ -25,7 +25,7 @@
       "orientation": 0,
       "ambiguous": [],
       "minimum_region_confidence": 0.877,
-      "latency_ms": 588.09
+      "latency_ms": 596.58
     },
     {
       "name": "poor-quality.png",
@@ -72,7 +72,7 @@
       "orientation": 0,
       "ambiguous": [],
       "minimum_region_confidence": null,
-      "latency_ms": 523.75
+      "latency_ms": 510.89
     },
     {
       "name": "bad-total.pdf",
@@ -82,7 +82,7 @@
       "orientation": 0,
       "ambiguous": [],
       "minimum_region_confidence": 0.914,
-      "latency_ms": 548.03
+      "latency_ms": 537.43
     },
     {
       "name": "missing-date.pdf",
@@ -92,7 +92,7 @@
       "orientation": 0,
       "ambiguous": [],
       "minimum_region_confidence": 0.914,
-      "latency_ms": 527.51
+      "latency_ms": 528.58
     },
     {
       "name": "wrong-order.pdf",
@@ -102,7 +102,7 @@
       "orientation": 0,
       "ambiguous": [],
       "minimum_region_confidence": 0.903,
-      "latency_ms": 546.86
+      "latency_ms": 536.6
     },
     {
       "name": "purchase-order.pdf",
@@ -112,7 +112,7 @@
       "orientation": 0,
       "ambiguous": [],
       "minimum_region_confidence": 0.905,
-      "latency_ms": 555.95
+      "latency_ms": 541.77
     },
     {
       "name": "rotated-receipt.png",
@@ -122,7 +122,7 @@
       "orientation": 270,
       "ambiguous": [],
       "minimum_region_confidence": 0.905,
-      "latency_ms": 710.43
+      "latency_ms": 699.97
     }
   ]
 }
