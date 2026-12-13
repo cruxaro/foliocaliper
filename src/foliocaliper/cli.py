@@ -48,10 +48,10 @@ def main(argv=None):
             if args.sample_catalog:
                 with db.connect(write=True) as conn:
                     update_catalog(conn, CATALOG)
-        elif not db.path.is_file():
-            raise Invalid("initialize the workspace first")
         elif args.command == "check-engine":
             print(engine_script(args.path)[0])
+        elif not db.path.is_file():
+            raise Invalid("initialize the workspace first")
         elif args.command == "user-add":
             if not sys.stdin.isatty():
                 raise Invalid("create accounts in an interactive terminal")

@@ -17,7 +17,7 @@ foliocaliper user-add intake operator
 foliocaliper user-add approver reviewer
 ```
 
-From source instead, run `uv sync --locked` and `npm ci --ignore-scripts`. Prefix CLI commands with `uv run --locked` and use `worker --engine .` to point to the checkout's OCR runtime.
+From source instead, run `uv sync --locked` and `npm ci --ignore-scripts`. Prefix CLI commands with `uv run --locked`. Run `uv run --locked foliocaliper check-engine .` before creating a workspace to check the local runtime. Start the worker with `worker --engine .` to point to the checkout's OCR runtime.
 
 Start `foliocaliper worker` in one terminal and `foliocaliper serve` in another. Open [the desk](http://127.0.0.1:8041) as the intake user and upload a document. Use **Refresh** to check extraction progress. Select the source line link to locate an extracted value in the preview. Resolve highlighted exceptions through field corrections, recording the source region where visible. Sign in separately as the reviewer to approve or reject the current version. Approved JSON is available to an authenticated workstation session at `GET /api/approved`.
 

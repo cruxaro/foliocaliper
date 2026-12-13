@@ -228,3 +228,13 @@ def test_degraded_input_is_retained_with_blocking_review(desk, native):
         revision = latest(conn, key, 1)
         checks, _ = risks(conn, key, revision["fields"], revision["ambiguous"])
         assert any(severity == "block" for severity, _ in checks)
+
+
+def test_check_engine_before_creating_a_workspace(tmp_path, native, capsys):
+    from foliocaliper.cli import main
+
+    engine, _ = native
+    state = tmp_path / "unused-workspace"
+    assert main(["--state", str(state), "check-engine", str(engine)]) == 0
+    assert capsys.readouterr().out.strip().endswith("/scripts/ocr.mjs")
+    assert not state.exists()
